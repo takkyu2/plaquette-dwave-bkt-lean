@@ -1,0 +1,86 @@
+module
+
+public import Plaquette.MolTotalBit
+public import Plaquette.PaintCell
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+
+/-! Parity changes under the hopping operator of the subdivided seven-site molecular array. -/
+@[expose] public section
+noncomputable section
+open Finset
+namespace Plaquette
+namespace Mol
+open scoped Plaquette.Seven
+open Matrix Tensor NormedSpace
+namespace Seam
+open Plaquette.Odd Net
+open scoped symmDiff Matrix.Norms.Operator
+
+open Mol.Track
+open Molecule (Atom Inside)
+set_option synthInstance.maxSize 4096
+variable {n r m : ℕ} {l : Levels} {U d g μ β τ b γ : ℝ}
+
+theorem center_keeps (c : Cell (Molecule.Orb r m) (Inside r m) (Molecule.Channel m)) (i j : Labels n r m)
+    (h : Flux.home c n i j ≠ 0) : pbit i = pbit j := by
+  let S := ∑ x : Site n, onsite c x
+  have he : S i.1.val j.1.val ≠ 0 := by
+    intro hh
+    apply h
+    change dbl (liftR (block none S)) i j = 0
+    simp [dbl,block,hh]
+  funext x
+  have ht : Shift (charge (Plaquette.field (fun y => if y = x then 1 else 0))) S 0 :=
+    Shift.sum fun a _ => onsite_shift c _ a
+  have hb := sub_eq_zero.mp (ht _ _ he)
+  rw [← count_real,← count_real] at hb
+  exact congrArg oddBit (Nat.cast_injective (R:=ℝ) hb)
+
+variable (c : Cell (Molecule.Orb r m) (Inside r m) (Molecule.Channel m))
+
+theorem transfer_moves (e : Bond n) (i j : Labels n r m)
+    (h : transfer c e i.1.val j.1.val ≠ 0) : Moves pbit e i j := by
+  intro x
+  have hu := transfer_shift c (fun y => if y = x then 1 else 0) e _ _ h
+  rw [← count_real,← count_real] at hu
+  simp only [pbit,star_iff]
+  by_cases ha : e.1 = x
+  · have hb : tip e ≠ x := fun h => tip_ne e (h.trans ha.symm)
+    simp [ha,hb] at hu ⊢
+    exact toggle (.inr hu)
+  by_cases hb : tip e = x
+  · simp [ha,hb] at hu ⊢
+    exact toggle (.inl hu)
+  simp [ha,hb,sub_eq_zero] at hu
+  simp [ha,hb,hu]
+
+theorem term_moves (a : Bool) (t : ℝ) (e : Bond n) (i j : Labels n r m)
+    (h : Flux.turn (block none (transfer c e)) (Flux.weight a e) t i j ≠ 0) :
+    Moves pbit e i j := by
+  refine transfer_moves c e i j ?_
+  intro hh
+  apply h
+  simp [Flux.turn,Flux.oriented,dbl,block,hh]
+
+def painted (n : ℕ) (a : Bool) (t : ℝ) : Board (Labels n r m) n where
+  p := pbit
+  h := Flux.home c n
+  v := Flux.axis c a t
+  home := Flux.symm_home c n
+  edge := fun _ => Flux.rotor_symmetric _ _ _
+  rest := center_keeps c
+  hop := by
+    intro e i j h
+    by_cases ht : Flux.turn (block none (transfer c e)) (Flux.weight a e) t i j ≠ 0
+    · exact term_moves c a t e i j ht
+    exact same_steps (term_moves c a t e j i (by
+      intro hh; apply h; simp [Flux.axis,Flux.rotor,not_ne_iff.mp ht,hh]))
+
+end Seam
+end Mol
+end Plaquette

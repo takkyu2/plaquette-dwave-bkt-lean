@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "d-Wave Berezinskii–Kosterlitz–Thouless Order and Superfluid Stiffness in Purely Repulsive Plaquette Hubbard Models (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Misaki
+    given-names: Kou
+    affiliation: "Sakana AI"
+    orcid: "https://orcid.org/0009-0002-7439-7066"
+repository-code: "https://github.com/takkyu2/plaquette-dwave-bkt-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - repulsive Hubbard model
+  - d-wave pairing
+  - Berezinskii-Kosterlitz-Thouless transition
+  - off-diagonal long-range order
+  - superfluid stiffness
+  - helicity modulus
+  - reflection positivity
+  - quantum lattice systems

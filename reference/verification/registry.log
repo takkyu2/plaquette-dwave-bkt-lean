@@ -1,0 +1,9 @@
+PalomarSubmission e6254aed82dfc3bace3b4a7109c2c29a1cca56e8 PyYAML 6.0.2
+v0.4 original substantive-development {'arxiv': ['math-ph', 'cond-mat.str-el', 'cond-mat.supr-con'], 'msc2020': ['82B10', '82B20', '82B26']}
+22 targets and 3 axioms
+LICENSE cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Lean v4.36.0 Registry con-ron v4.37.0-rc2 (ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de)
+9 pinned packages leanprover-community/mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+3010 Lean modules. Challenge: 998 lines, 55273 bytes, sole import Mathlib.
+ORCID live check: {"schema_version": 1, "checked_at": "2026-12-29T17:46:08Z", "registry": "https://orcid.org", "records": [{"orcid": "0009-0002-7439-7066", "record_url": "https://orcid.org/0009-0002-7439-7066"}]}
+Static checks passed.

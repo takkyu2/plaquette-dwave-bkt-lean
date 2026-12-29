@@ -1,0 +1,37 @@
+Resolving dependencies
+Building Challenge
+⚠ [18250/18252] Replayed Challenge
+warning: Challenge.lean:975:8: declaration uses `sorry`
+warning: Challenge.lean:976:8: declaration uses `sorry`
+warning: Challenge.lean:977:8: declaration uses `sorry`
+warning: Challenge.lean:978:8: declaration uses `sorry`
+warning: Challenge.lean:979:8: declaration uses `sorry`
+warning: Challenge.lean:980:8: declaration uses `sorry`
+warning: Challenge.lean:981:8: declaration uses `sorry`
+warning: Challenge.lean:982:8: declaration uses `sorry`
+warning: Challenge.lean:983:8: declaration uses `sorry`
+warning: Challenge.lean:984:8: declaration uses `sorry`
+warning: Challenge.lean:985:8: declaration uses `sorry`
+warning: Challenge.lean:986:8: declaration uses `sorry`
+warning: Challenge.lean:987:8: declaration uses `sorry`
+warning: Challenge.lean:988:8: declaration uses `sorry`
+warning: Challenge.lean:989:8: declaration uses `sorry`
+warning: Challenge.lean:990:8: declaration uses `sorry`
+warning: Challenge.lean:991:8: declaration uses `sorry`
+warning: Challenge.lean:992:8: declaration uses `sorry`
+warning: Challenge.lean:993:8: declaration uses `sorry`
+warning: Challenge.lean:994:8: declaration uses `sorry`
+warning: Challenge.lean:995:8: declaration uses `sorry`
+warning: Challenge.lean:996:8: declaration uses `sorry`
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Plaquette.Result.d_wave, Plaquette.Result.equilibrium, Plaquette.Result.canonical_bkt, Plaquette.Result.grand_bkt, Plaquette.Result.molecular_bkt, Plaquette.Result.cubic_order, Plaquette.Result.planar_order, Plaquette.Result.finite_crystal, Plaquette.Result.condensation, Plaquette.Result.long_range, Plaquette.Result.rigidity, Plaquette.Result.chemical_equivalence, Plaquette.Result.crystal_wave, Plaquette.Result.molecular_canonical, Plaquette.Result.molecular_equivalence, Plaquette.Result.finite_plane, Plaquette.Result.ground_state, Plaquette.Result.d_wave_modes, Plaquette.Result.bipartite_bkt, Plaquette.Result.ground_curvature, Plaquette.Result.square_rigidity, Plaquette.Result.molecular_rigidity, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (24264 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Plaquette.Result.d_wave, Plaquette.Result.equilibrium, Plaquette.Result.canonical_bkt, Plaquette.Result.grand_bkt, Plaquette.Result.molecular_bkt, Plaquette.Result.cubic_order, Plaquette.Result.planar_order, Plaquette.Result.finite_crystal, Plaquette.Result.condensation, Plaquette.Result.long_range, Plaquette.Result.rigidity, Plaquette.Result.chemical_equivalence, Plaquette.Result.crystal_wave, Plaquette.Result.molecular_canonical, Plaquette.Result.molecular_equivalence, Plaquette.Result.finite_plane, Plaquette.Result.ground_state, Plaquette.Result.d_wave_modes, Plaquette.Result.bipartite_bkt, Plaquette.Result.ground_curvature, Plaquette.Result.square_rigidity, Plaquette.Result.molecular_rigidity, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 100854 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

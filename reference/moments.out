@@ -1,0 +1,9 @@
+16-orbital signed hopping: all 7 polynomial identities on 625 integer inputs
+degree per variable <= 4; all residuals zero
+ordered coefficients: nonzero 33 l1 1408 checksum 0
+ordered coefficients: nonzero 25 l1 6144 checksum 63488
+ordered coefficients: nonzero 25 l1 3072 checksum 39424
+ordered coefficients: nonzero 29 l1 7040 checksum 0
+ordered coefficients: nonzero 40 l1 22528 checksum -507904
+ordered coefficients: nonzero 0 l1 0 checksum 0
+ordered coefficients: nonzero 25 l1 10240 checksum 147456

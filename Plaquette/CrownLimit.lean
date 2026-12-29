@@ -1,0 +1,86 @@
+module
+
+public import Plaquette.CrownRun
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+
+/-! Uniform comparison for all distinct labels in a time-ordered product. -/
+@[expose] public section
+noncomputable section
+open Finset
+namespace Plaquette
+namespace Crown
+open Filter Topology
+variable {t w v u x y r q n γ : ℝ}
+
+open Matrix NormedSpace Tensor
+open scoped Matrix.Norms.L2Operator
+variable {κ : Type} [Fintype κ] [DecidableEq κ]
+  {A C R S Z P Q X Y : Sq κ} {f : Sq κ →ₗ[ℝ] ℝ}
+
+variable {J : Type} [Fintype J] [DecidableEq J] {i j : J}
+
+open Plaquette.Lattice
+variable {μ : Sq κ →ₗ[ℝ] ℝ} {a b c d ε : ℝ}
+
+variable {K X Y B U V : Double J} {s z : ℝ} {l p : ℕ}
+
+variable {F G : Finset (Tag J)} {k : ℤ} {i : Tag J}
+
+variable [Nonempty J]
+
+theorem Run.average (h : Run (engine J t q γ) r γ l s X F k a)
+    (hp : l ≤ p) (hu : Path (engine J t q γ) u U) (hf : Fixed ∅ U) (hs : s+u=1) :
+    ∃ V Y, Motion (engine J t q γ) l s V Y ∧ Line J r γ l Y k a ∧
+      |(X*U).trace - (V*U).trace| ≤ l*(p*(2/pop J))*(exp (engine J t q γ)).trace := by
+  induction h generalizing U u with
+  | start => exact ⟨1,1,.start,.start,by simp⟩
+  | @free l s z X F k a h hz ih =>
+    obtain ⟨V,Y,hv,hy,hh⟩ := ih hp ((Path.free hz).cat hu)
+      ((Fixed.wait _ _ _ _ _).mul hf) (by linarith)
+    exact ⟨_,_,hv.free hz,hy,by rwa [Matrix.mul_assoc,Matrix.mul_assoc]⟩
+  | @mark l s X F k a i h hi A ih =>
+    rcases i with ⟨c,i⟩
+    have hb := A.simple J c
+    have hℓ : l ≤ p := by omega
+    obtain ⟨V,Y,hv,hy,hh⟩ := ih hℓ ((Path.mark hb.norm).cat hu)
+      ((Fixed.grouped _ _ _).mul hf) (by linarith)
+    have ht := sample_move (engine_sym ..) c hi h.fixed (hf.weaken (empty_subset _))
+      h.path hu hs A (h.card.trans_le hℓ)
+    refine ⟨_,_,hv.mark hb,hy.mark c A,?_⟩
+    rw [← Matrix.mul_assoc,← Matrix.mul_assoc] at hh
+    exact (abs_sub_le _ _ _).trans ((add_le_add ht hh).trans_eq (by push_cast;ring))
+
+
+theorem Run.estimate (h : Run (engine J t q γ) r γ l 1 X F k a)
+    (ht : Setting t q w r γ) (hp : l ≤ p) (hr : Regular J p ε) :
+    |X.trace / (exp (engine J t q γ)).trace - filterCharge k a| ≤ 3*l*ε := by
+  obtain ⟨V,Y,hv,hy,hh⟩ := h.average hp (Path.mark (U:=1) (by simp)) (Fixed.one _) (by norm_num)
+  rw [mul_one,mul_one] at hh
+  have hz := exp_trace_pos (engine_sym J t q γ)
+  have hf : |X.trace / (exp (engine J t q γ)).trace - V.trace / (exp (engine J t q γ)).trace|
+      ≤ l*(p*(2/pop J)) := by
+    rw [← sub_div,abs_div,abs_of_pos hz]
+    exact (div_le_iff₀ hz).mpr hh
+  refine (abs_sub_le _ _ _).trans ((add_le_add hf (hr.sample ht hp hv hy)).trans ?_)
+  linarith only [mul_le_mul_of_nonneg_left hr.2.1 (Nat.cast_nonneg (α:=ℝ) l)]
+
+def Adequate (J : Type) [Fintype J] [DecidableEq J] (p : ℕ) (ε : ℝ) :=
+  ∀ ⦃t q w r γ⦄, Setting t q w r γ →
+    ∀ ⦃l X F k a⦄, Run (engine J t q γ) r γ l 1 X F k a → l ≤ p →
+      |X.trace / (exp (engine J t q γ)).trace - filterCharge k a| ≤ ε
+
+theorem adequate_after (p : ℕ) (he : 0 < ε) :
+    ∃ m : ℝ, ∀ (J : Type) [Fintype J] [DecidableEq J] [Nonempty J],
+      m ≤ pop J → Adequate J p ε := by
+  obtain ⟨m,hh⟩ := regular_after p (show 0 < ε/(3*p+1) by positivity)
+  refine ⟨m,?_⟩
+  intro J _ _ _ hm t q w r γ ht l X F k a h hp
+  refine (h.estimate ht hp (hh J hm)).trans ?_
+  rw [← mul_div_assoc,div_le_iff₀ (by positivity : 0 < (3:ℝ)*p+1)]
+  nlinarith [show (l:ℝ) ≤ p by exact_mod_cast hp]
+
+end Crown
+end Plaquette

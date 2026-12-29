@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Plaquette.Result.d_wave",
+    "Plaquette.Result.equilibrium",
+    "Plaquette.Result.canonical_bkt",
+    "Plaquette.Result.grand_bkt",
+    "Plaquette.Result.molecular_bkt",
+    "Plaquette.Result.cubic_order",
+    "Plaquette.Result.planar_order",
+    "Plaquette.Result.finite_crystal",
+    "Plaquette.Result.condensation",
+    "Plaquette.Result.long_range",
+    "Plaquette.Result.rigidity",
+    "Plaquette.Result.chemical_equivalence",
+    "Plaquette.Result.crystal_wave",
+    "Plaquette.Result.molecular_canonical",
+    "Plaquette.Result.molecular_equivalence",
+    "Plaquette.Result.finite_plane",
+    "Plaquette.Result.ground_state",
+    "Plaquette.Result.d_wave_modes",
+    "Plaquette.Result.bipartite_bkt",
+    "Plaquette.Result.ground_curvature",
+    "Plaquette.Result.square_rigidity",
+    "Plaquette.Result.molecular_rigidity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

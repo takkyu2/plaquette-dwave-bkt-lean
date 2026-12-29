@@ -1,0 +1,79 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Package pins checked for 9 dependencies.
+Challenge 998 lines, 55273 bytes. Direct comparisons 22.
+Checkout 47995917 bytes, 3039 files, 3010 Lean files.
+Lean SHA256 6eb10699b82756d21bfbf0f185e229c23fd59eb91e8474b181647195f5c33c1f
+Non-comment Lean SHA256 9ad21840b6782c90c6e85c36a742fd633bca75c25ec75b0cf0d13a7333465807
+One build pass, 24 workers, one Lean thread each. Logs .lake/verify-56rgg9w_/logs
+cmp OK Plaquette/Tables.lean
+cmp OK Plaquette/Checked.lean
+cmp OK Plaquette/EData.lean
+cmp OK reference/moments.out
+Fresh build of 3008 modules, longest chain 615.
+Built 50/3008
+Built 100/3008
+Built 150/3008
+Built 200/3008
+Built 250/3008
+Built 300/3008
+Built 350/3008
+Built 400/3008
+Built 450/3008
+Built 500/3008
+Built 550/3008
+Built 600/3008
+Built 650/3008
+Built 700/3008
+Built 750/3008
+Built 800/3008
+Built 850/3008
+Built 900/3008
+Built 950/3008
+Built 1000/3008
+Built 1050/3008
+Built 1100/3008
+Built 1150/3008
+Built 1200/3008
+Built 1250/3008
+Built 1300/3008
+Built 1350/3008
+Built 1400/3008
+Built 1450/3008
+Built 1500/3008
+Built 1550/3008
+Built 1600/3008
+Built 1650/3008
+Built 1700/3008
+Built 1750/3008
+Built 1800/3008
+Built 1850/3008
+Built 1900/3008
+Built 1950/3008
+Built 2000/3008
+Built 2050/3008
+Built 2100/3008
+Built 2150/3008
+Built 2200/3008
+Built 2250/3008
+Built 2300/3008
+Built 2350/3008
+Built 2400/3008
+Built 2450/3008
+Built 2500/3008
+Built 2550/3008
+Built 2600/3008
+Built 2650/3008
+Built 2700/3008
+Built 2750/3008
+Built 2800/3008
+Built 2850/3008
+Built 2900/3008
+Built 2950/3008
+Built 3000/3008
+Built 3008/3008
+cmp OK reference/axioms.out, 22 direct targets
+Solution modules 3007
+Declarations 44563, theorems 30257, definitions 13202
+Implementation details 41, none in logical closure
+Permitted axioms propext Classical.choice Quot.sound
+All local checks passed in 869.0 s.

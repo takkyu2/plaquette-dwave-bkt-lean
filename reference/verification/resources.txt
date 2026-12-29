@@ -1,0 +1,66 @@
+# 2026-12-29 UTC — GNU time -v (pruned 3,010-file tree)
+# VERIFY_JOBS=24, fresh project output, LEAN_NUM_THREADS=1
+	Command being timed: "env VERIFY_JOBS=24 ./scripts/verify.sh"
+	User time (seconds): 5110.14
+	System time (seconds): 737.92
+	Percent of CPU this job got: 672%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:29.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8027232
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 111699
+	Minor (reclaiming a frame) page faults: 179231833
+	Voluntary context switches: 8442905
+	Involuntary context switches: 243376
+	Swaps: 0
+	File system inputs: 15334136
+	File system outputs: 1770792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+# Comparison, prebuilt dependencies, LEAN_NUM_THREADS=1
+	Command being timed: "./scripts/compare.sh"
+	User time (seconds): 34.76
+	System time (seconds): 0.89
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 47:20.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1712256
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 12
+	Minor (reclaiming a frame) page faults: 20508
+	Voluntary context switches: 280517
+	Involuntary context switches: 223
+	Swaps: 0
+	File system inputs: 1192
+	File system outputs: 2243792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+# Tool SHA-256, $LEAN_PREFIX as reported by lean --print-prefix
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  /opt/palomar/bin/con-ron
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  $LEAN_PREFIX/bin/lean
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  $LEAN_PREFIX/bin/leanchecker
+021d6b723fc6b11e0f6d19bf2d039c6833458d7dffbf47aff09e4121eddf6263  scripts/compare.sh
+16e5ed4a09c988fc73e905c74fecc2fd9247268ec4b95afda735004510e405bf  scripts/verify.sh
+55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b  $LEAN_PREFIX/src/lean/lake/Lake/CLI/Check.lean
+edbc45ca6d36a62a20856a62a2120ca62d736b00bf05327262d5c23acd18bf0a  /opt/palomar/bin/bwrap
+264b7da57bd099b7cd4da15b580b32978671a60b8b396c60920f584176224cc3  /opt/palomar/PalomarSubmission/scripts/submission_contract.py
+
+# Comparison configuration
+2026-12-29T04:50:52+00:00
+Submission config SHA256 a1fc7ff58dbc9dcea0a3aaa8265e4eccc070cf6601c5f2058f64f4a6e7e2eaf0 22 direct targets and no external kernels
+Active temporary config SHA256 093e64331c98ac4242d4dd28e96ad69f84ace93fdb3b2f10cc0ac3d996021644
+Only addition: {"con-ron": ["/opt/palomar/bin/con-ron", "--jobs=2", "--verified"]}

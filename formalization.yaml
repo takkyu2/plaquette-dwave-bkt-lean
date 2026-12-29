@@ -1,0 +1,582 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "d-Wave Berezinskii–Kosterlitz–Thouless Order and Superfluid Stiffness in Purely Repulsive Plaquette Hubbard Models",
+    "description": "We formally prove twenty-two theorems for finite-dimensional electronic lattice Hamiltonians whose sole two-body interaction is a strictly positive on-site Hubbard repulsion U ∑_x n_{x↑} n_{x↓} (U > 0), with no attractive couplings, phonons, intersite interactions, or external baths, acting on the exact electronic occupation Fock space (both grand-canonical full traces and canonical fixed-electron-number sectors). First, we establish exact canonical anticommutation relations, spin-singlet charge-two pairing, internal D_4 (B_1-character) symmetry of the d_{x²-y²} pair operator D^+ (covariant across molecular orientations), real positivity and second differentiability of the Peierls seam-twisted free energy (total pair-angle convention e^{±iθ/2} per electron), and subextensivity (vanishing area ratio of the largest normalized pair-correlation eigenvalue) at every fixed positive temperature for arbitrary fixed-cell planar arrays. Second, for two-dimensional periodic subdivided arrays of four-site square plaquettes (and separately seven-site molecules) with all design parameters (C, N, M, g) fixed finite prior to the thermodynamic limit L = n + 4 → ∞, we prove a fixed-positive-temperature Berezinskii–Kosterlitz–Thouless (BKT) phase throughout 1 ≤ βg² ≤ 2 and a high-temperature disordered phase with exponential decay |G_L(x,y)| ≤ 96·2^{-R}, vanishing stiffness, exponentially flat two-axis twist free-energy difference, and bounded largest pair-matrix eigenvalue throughout 0 < βg² ≤ b_h for the exact same Hamiltonian. In the BKT window, a limiting width K ∈ [C, 4000C] governs: (i) two-sided algebraic decay with exponent η(K) = 1/(2πK) for every pair of internal copy labels and node averages; (ii) full-sequence convergence G_L(x,y) → G(x,y) with a separately established common direction-independent positive Euclidean asymptotic amplitude A across all label pairs and finite-torus diameter-scale convergence via an explicit electronic-winding and effective-resistance correction; (iii) uniform convergence of the joint two-axis twist free-energy difference and all fixed-order directional derivatives to a 2π-periodic discrete-Gaussian potential whose curvature equals the common axial stiffness limit; (iv) divergent subextensive pair-matrix eigenvalue scaling L^{2-η(K)+o(1)}; and (v) continuous density dependence at fixed couplings and temperature and exact canonical–grand-canonical agreement of K and the off-diagonal limiting pair kernel across arbitrary converging electron-number sequences without parity restrictions (density [0.56, 0.94] for four-site squares, including an explicit connected simple bipartite graph with equal-sign hoppings {1, g√(2/M)} at exact 3/4 filling, and [0.90, 1.10] for seven-site molecules). Third, for two separate staggered periodic crystals in two and three dimensions (64 four-site squares per cell at U = 2, 0 < g ≤ 10^{-18}; two seven-site molecules per cell at 0 < g ≤ 10^{-1000}), we prove uniqueness, exact half-filling, and spin-singlet character of the finite-box ground state, off-diagonal long-range order (extensive eigenvalue of the full electronic two-particle density matrix indexed over all unordered distinct spin-orbital pairs) with an explicitly selected spin-singlet B_1 eigenmode both at low temperature and in the pure ground state, direction-independent positive long-range asymptotics in every local subsequential limit of the molecular crystal (including simultaneous β_i, L_i → ∞ at arbitrary relative rates), and fixed-volume real analyticity and strictly positive curvature E_L''(0) > 0 of the ground energy with |F_{L,β}''(0) - E_L''(0)| ≤ C_L/β. Fourth, for both crystals in two and three dimensions across all sufficiently large periods L = 4m + 2 ≡ 2 (mod 4) (even index d = L/2 - 1 ≥ 10^{25}) and arbitrary axes and seams, we remove the upper cutoff on βg² and prove uniform-in-volume Θ(g²) equilibrium rigidity 10^{-44} g² ≤ L^{2-s} F_{L,β}''(0), L^{2-s} E_L''(0) ≤ 10^9 g² down to zero temperature, surviving both the zero-temperature-first volume lower/upper limits and arbitrary thermal sequences exceeding the dimension-dependent floor (1/200 or 100 in 3D; 1 + log(1 + L/2) or 10^4(1 + log(1 + L/2)) in 2D). All twenty-two targets in Plaquette.Result are proved in Lean 4.36.0 from Mathlib v4.36.0 using only Lean's three standard axioms and accepted by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "d-Wave Berezinskii–Kosterlitz–Thouless Order and Superfluid Stiffness in Purely Repulsive Plaquette Hubbard Models",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained formalization of twenty-two theorems on purely repulsive Hubbard arrays and staggered crystals in Lean 4.36.0. Local spectral gaps, rational certificate matrices, second-order exchange identities, current expansions, multiscale finite-sum comparisons, reflection-positivity infrared bounds, canonical projections, and uniform-to-zero-temperature rigidity bounds are all proved internally in Lean with no external assumptions."
+    },
+    {
+      "title": "Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors",
+      "authors": [
+        {
+          "name": "C. N. Yang"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.34.694",
+      "location": "Reviews of Modern Physics 34, 694–704 (1962)",
+      "note": "Foundational definition of off-diagonal long-range order via macroscopic eigenvalues of the reduced two-particle density matrix. No external theorem is assumed."
+    },
+    {
+      "title": "New Mechanism for Superconductivity",
+      "authors": [
+        {
+          "name": "W. Kohn"
+        },
+        {
+          "name": "J. M. Luttinger"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.15.524",
+      "location": "Physical Review Letters 15, 524–526 (1965)",
+      "note": "Foundational weak-coupling mechanism for unconventional pairing from purely repulsive interactions. No external theorem is assumed."
+    },
+    {
+      "title": "Absence of Ferromagnetism or Antiferromagnetism in One- or Two-Dimensional Isotropic Heisenberg Models",
+      "authors": [
+        {
+          "name": "N. D. Mermin"
+        },
+        {
+          "name": "H. Wagner"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.17.1133",
+      "location": "Physical Review Letters 17, 1133–1136 (1966)",
+      "note": "Background on absence of continuous symmetry breaking in 2D at positive temperature. No external theorem is assumed."
+    },
+    {
+      "title": "Existence of Long-Range Order in One and Two Dimensions",
+      "authors": [
+        {
+          "name": "P. C. Hohenberg"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRev.158.383",
+      "location": "Physical Review 158, 383–386 (1967)",
+      "note": "Background on absence of 2D superfluid ODLRO at positive temperature. No external theorem is assumed."
+    },
+    {
+      "title": "Destruction of Long-Range Order in One-Dimensional and Two-Dimensional Systems Possessing a Continuous Symmetry Group. II. Quantum Systems",
+      "authors": [
+        {
+          "name": "V. L. Berezinskii"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "Soviet Physics JETP 34, 610–616 (1972)",
+      "note": "Background on algebraic quasi-long-range order in two-dimensional quantum U(1) systems. No external theorem is assumed."
+    },
+    {
+      "title": "Ordering, metastability and phase transitions in two-dimensional systems",
+      "authors": [
+        {
+          "name": "J. M. Kosterlitz"
+        },
+        {
+          "name": "D. J. Thouless"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0022-3719/6/7/010",
+      "location": "Journal of Physics C: Solid State Physics 6, 1181–1203 (1973)",
+      "note": "Background on the 2D BKT phase transition. No external theorem is assumed."
+    },
+    {
+      "title": "Helicity Modulus, Superfluidity, and Scaling in Isotropic Systems",
+      "authors": [
+        {
+          "name": "Michael E. Fisher"
+        },
+        {
+          "name": "Michael N. Barber"
+        },
+        {
+          "name": "David Jasnow"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevA.8.1111",
+      "location": "Physical Review A 8, 1111–1124 (1973)",
+      "note": "Background on the equilibrium helicity modulus via boundary phase twists. No external theorem is assumed."
+    },
+    {
+      "title": "The Kosterlitz–Thouless Transition in Two-Dimensional Abelian Spin Systems and the Coulomb Gas",
+      "authors": [
+        {
+          "name": "Jürg Fröhlich"
+        },
+        {
+          "name": "Thomas Spencer"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF01208273",
+      "location": "Communications in Mathematical Physics 81, 527–602 (1981)",
+      "note": "Background on rigorous Coulomb-gas / spin-wave proofs of the 2D BKT phase. No external theorem is assumed."
+    },
+    {
+      "title": "Two theorems on the Hubbard model",
+      "authors": [
+        {
+          "name": "Elliott H. Lieb"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.62.1201",
+      "location": "Physical Review Letters 62, 1201–1204 (1989)",
+      "note": "Background on reflection positivity and ground-state spin/uniqueness in Hubbard models. No external theorem is assumed."
+    },
+    {
+      "title": "Local antiferromagnetic correlations and d_{x²-y²} pairing",
+      "authors": [
+        {
+          "name": "D. J. Scalapino"
+        },
+        {
+          "name": "S. A. Trugman"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1080/01418639608240361",
+      "location": "Philosophical Magazine B 74, 607–610 (1996)",
+      "note": "Background on local pair binding and d_{x²-y²} pairing on isolated four-site Hubbard plaquettes. No external theorem is assumed."
+    },
+    {
+      "title": "Myriad phases of the checkerboard Hubbard model",
+      "authors": [
+        {
+          "name": "Hong Yao"
+        },
+        {
+          "name": "Wei-Feng Tsai"
+        },
+        {
+          "name": "Steven A. Kivelson"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.76.161104",
+      "location": "Physical Review B 76, 161104(R) (2007)",
+      "note": "Background on weakly coupled four-site plaquette Hubbard models and d-wave superconductivity. No external theorem is assumed."
+    },
+    {
+      "title": "Optimal inhomogeneity for superconductivity: Finite-size studies",
+      "authors": [
+        {
+          "name": "Wei-Feng Tsai"
+        },
+        {
+          "name": "Hong Yao"
+        },
+        {
+          "name": "Andreas Läuchli"
+        },
+        {
+          "name": "Steven A. Kivelson"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.77.214502",
+      "location": "Physical Review B 77, 214502 (2008)",
+      "note": "Background on inhomogeneous plaquette Hubbard pairing scales. No external theorem is assumed."
+    },
+    {
+      "title": "Superconductivity in the repulsive Hubbard model: An asymptotically exact weak-coupling solution",
+      "authors": [
+        {
+          "name": "S. Raghu"
+        },
+        {
+          "name": "S. A. Kivelson"
+        },
+        {
+          "name": "D. J. Scalapino"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.81.224505",
+      "location": "Physical Review B 81, 224505 (2010)",
+      "note": "Background on weak-coupling repulsive Hubbard superconductivity. No external theorem is assumed."
+    }
+  ],
+  "related_formalizations": [],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.str-el",
+      "cond-mat.supr-con"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B26"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex (GPT-6.3 Astra) with Lean 4.36.0 and Mathlib v4.36.0. The agent implemented the formal proofs, rational certificates, and verification harness.",
+        "prompting_notes": "The author specified the microscopic purely repulsive Hubbard models, physical observables, target theorems (2D fixed-temperature BKT order, 2D/3D crystal 2-RDM condensation with B_1 eigenmode selection, and uniform-to-zero-temperature equilibrium stiffness), and verification constraints (zero sorryAx in proofs, standard three axioms only, and dual-kernel verification via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All twenty-two comparison targets listed in comparator.json (in Solution.lean) and their complete proof dependency closure (all 3,006 Plaquette/ modules, zero unreachable proof files) are proved with zero sorry placeholders, zero native_decide, and only Lean's three standard axioms (propext, Classical.choice, Quot.sound). Only the twenty-two designated theorem stubs in Challenge.lean use `by sorry`. Axioms.lean and scripts/Inventory.lean serve solely as verification harnesses invoked by scripts/verify.sh.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Plaquette.Result.d_wave",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.equilibrium",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.canonical_bkt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.grand_bkt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.molecular_bkt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.cubic_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.planar_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.finite_crystal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.condensation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.long_range",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.chemical_equivalence",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.crystal_wave",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.molecular_canonical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.molecular_equivalence",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.finite_plane",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.ground_state",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.d_wave_modes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.bipartite_bkt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.ground_curvature",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.square_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Plaquette.Result.molecular_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "Every hopping geometry and coupling range is part of the theorem statements in Challenge.lean; none of the models covers the homogeneous uniform square-lattice Hubbard model. In the planar BKT theorems (canonical_bkt, bipartite_bkt, grand_bkt, chemical_equivalence, molecular_bkt, molecular_canonical, molecular_equivalence), the design parameters (C, N, M) are quantified existentially via eventually-large filters (for squares: C in N, N = 4(a+1), M = 2(m+1) with M/2 > NC/2 + 1; for seven-site molecules: real C, integer N = r+1, M = 2(m+1)) and the hopping g ∈ (0, g_0] and high-temperature threshold b_h ∈ (0, 1) are existential without explicit numerical values; crucially, every choice is fixed finite before taking L = n + 4 → ∞, never scaled with L. In all twist definitions, θ is the total pair angle (single-electron seam hops carry e^{±iθ/2}), so finite-box twisted partition functions have period 4π while the limiting planar BKT twist potential has fundamental period 2π. Totalized Lean primitives (Complex.re, Real.log, deriv, sInf, tsum, Filter.liminf, Filter.limsup) are discharged against degeneracy by explicit side conditions: equilibrium, finite_crystal, rigidity, ground_curvature, and UniformRigidity prove vanishing imaginary parts, strict positivity of twisted traces, genuine HasDerivAt / AnalyticAt differentiability at θ = 0, and IsLeast spectral minima; SpinWave.single/weighted/displaced sums are Gaussian series with K ≥ C > 0 and SpinWave.Wound asserts genuine HasSum; and all real Filter.liminf/limsup bounds in OrderedPlane, Planar, and UniformRigidity apply to eventually uniformly bounded sequences (in [Cg², 113Cg²], bounded correlation norms, or [10^{-44}g², 10^9 g²]), while Cubic uses EReal liminf. In d_wave, crystal_wave, and d_wave_modes, the B_1 character refers to the simultaneous internal D_4 symmetry acting on all cells (exchanging the two orientations in the two-molecule cell), not a lattice rotation of a homogeneous single-band square lattice. In ground_state, the four-site crystal quantifier includes M = 0 (where the Fock space is one-dimensional and the claim holds trivially), whereas finite_crystal, ground_curvature, and d_wave_modes specify M > 0 or M = 64. For the seven-site molecule, the certified parameter box is an L^∞ ball of radius 10^{-12} around (U, d, μ, t, α) = (2, 0.517, 0, 1, 0), and the crystal couplings satisfy 0 < g ≤ 10^{-18} (64 squares) or 0 < g ≤ 10^{-1000}, 0 < ξ, ζ ≤ 10^{-60} (two molecules). In the two-dimensional crystals, thermal thresholds for condensation and uniform rigidity grow logarithmically with L (1 + log(1 + L/2) or 10^4(1 + log(1 + L/2))); fixed positive temperature in 2D is treated by the separate subdivided planar arrays. In UniformRigidity (square_rigidity and molecular_rigidity), the ground-state limit β → ∞ is taken at fixed finite box before the volume liminf/limsup, and no claim is made that the volume liminf and limsup coincide. Uniqueness of the critical temperature, the universal Nelson–Kosterlitz jump 2/π, zero-temperature condensation for the subdivided planar arrays, static transverse current response, and real-time / real-frequency transport are outside the scope of these theorems."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified cleanly on a dedicated x86-64 Linux host on 2026-12-29 UTC directly on this exact 3,010-file pruned Lean tree via VERIFY_JOBS=24 scripts/verify.sh (single clean build of all 3,008 buildable modules in 14m29.06s, peak RSS ~7.66 GiB, 44,563 solution declarations including 30,257 theorems and 13,202 definitions, 22-target axiom check, and 4 exact Python generator matches) and scripts/compare.sh (Lake Comparator in 47m20.48s, peak RSS ~1.63 GiB, with con-ron --jobs=2 --verified accepting 100,854 exported declarations and Lean's default kernel accepting the identical export, ending with `Your solution is okay!`). Every Plaquette/*.lean module (3,006 files) is transitively imported by Solution.lean (zero unused proof files), and 100% of Lean source across all 3,010 .lean files is byte-for-byte identical to the Linux-verified build, confirmed by the invariant SHA-256 enforced in scripts/check.py --manifest. These checks constitute a local self-assessment rather than hosted Palomar execution or independent peer review. See docs/Verification.md for complete records."
+  },
+  "alignment": {
+    "targets": [
+      "Plaquette.Result.d_wave",
+      "Plaquette.Result.equilibrium",
+      "Plaquette.Result.canonical_bkt",
+      "Plaquette.Result.grand_bkt",
+      "Plaquette.Result.molecular_bkt",
+      "Plaquette.Result.cubic_order",
+      "Plaquette.Result.planar_order",
+      "Plaquette.Result.finite_crystal",
+      "Plaquette.Result.condensation",
+      "Plaquette.Result.long_range",
+      "Plaquette.Result.rigidity",
+      "Plaquette.Result.chemical_equivalence",
+      "Plaquette.Result.crystal_wave",
+      "Plaquette.Result.molecular_canonical",
+      "Plaquette.Result.molecular_equivalence",
+      "Plaquette.Result.finite_plane",
+      "Plaquette.Result.ground_state",
+      "Plaquette.Result.d_wave_modes",
+      "Plaquette.Result.bipartite_bkt",
+      "Plaquette.Result.ground_curvature",
+      "Plaquette.Result.square_rigidity",
+      "Plaquette.Result.molecular_rigidity"
+    ]
+  }
+}
